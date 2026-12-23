@@ -60,13 +60,13 @@ Lohnend sind **Amazon** und **DHL** mit Anmeldung, dazu **Hermes** und **UPS** o
 
 DHL leitet am Ende der Anmeldung auf eine Adresse um, die mit `dhllogin://` beginnt und die kein Browser öffnen kann. Genau diese Adresse braucht Home Assistant. In Chrome oder Edge am Computer:
 
-1. In der DHL-Einrichtung „Konto“ und Deutschland wählen, den Link in einem neuen Tab öffnen.
-2. **Vor dem Anmelden** `F12` drücken und oben **Console** (Konsole) wählen.
-3. Bei DHL anmelden. Die Seite bleibt danach stehen, das ist richtig so.
-4. In der Konsole steht eine Zeile mit `dhllogin://…`. Die Adresse vollständig kopieren, von `dhllogin` bis zum Ende.
+1. In der DHL-Einrichtung „Konto“ und Deutschland wählen und den Link kopieren.
+2. Einen leeren Tab öffnen, `F12` drücken, **Netzwerk** (Network) wählen und **Protokoll beibehalten** (Preserve log) einschalten.
+3. Den Link in diesem Tab öffnen und bei DHL anmelden. Die Seite bleibt danach leer, das ist richtig so. Die Adresse in der Adresszeile ist nicht die gesuchte.
+4. Im Netzwerk-Tab nach `dhllogin` filtern, den Eintrag anklicken und die **Anfrage-URL** (Request URL) vollständig kopieren.
 5. Zügig in Home Assistant einfügen, sie gilt nur kurz und nur einmal.
 
-Fehlt die Zeile, hilft die [ausführliche Anleitung](https://github.com/ha-parcel-integrations/ha-dhl/blob/main/docs/finding-the-redirect-url.md) über den Netzwerk-Tab (englisch).
+Für Firefox und Safari gibt es eine [ausführliche Anleitung](https://github.com/ha-parcel-integrations/ha-dhl/blob/main/docs/finding-the-redirect-url.md) (englisch).
 
 ## Karte
 
