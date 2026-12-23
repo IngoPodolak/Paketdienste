@@ -1,0 +1,45 @@
+add_parcel:
+  fields:
+    tracking_number:
+      required: true
+      example: "00340434000000000000"
+      selector:
+        text:
+    carrier:
+      selector:
+        select:
+          options:
+            - {value: dhl, label: DHL}
+            - {value: dpd, label: DPD}
+            - {value: gls, label: GLS}
+            - {value: hermes, label: Hermes}
+            - {value: ups, label: UPS}
+            - {value: fedex, label: FedEx}
+            - {value: amazon, label: Amazon}
+            - {value: joybuy, label: Joybuy}
+    name:
+      selector:
+        text:
+rename_parcel:
+  fields:
+    parcel:
+      required: true
+      selector:
+        text:
+    name:
+      required: true
+      selector:
+        text:
+mark_delivered:
+  fields:
+    parcel:
+      required: true
+      selector:
+        text:
+remove_parcel:
+  fields:
+    parcel:
+      required: true
+      selector:
+        text:
+refresh:

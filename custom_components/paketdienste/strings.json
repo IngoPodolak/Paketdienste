@@ -1,0 +1,166 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Paketdienste",
+        "description": "Paketdienste recognises your parcels from shipping e-mails. Without a mailbox it only shows parcels from installed carrier integrations and parcels added by hand.",
+        "menu_options": {
+          "provider": "With mailbox (recommended)",
+          "without_mail": "Without mailbox"
+        }
+      },
+      "provider": {
+        "title": "Mail provider",
+        "data": {
+          "provider": "Provider"
+        }
+      },
+      "mail": {
+        "title": "Mailbox",
+        "description": "The mailbox is only read and mails stay unread. Only mails from known carriers and shops are loaded. Gmail and iCloud need an app password. GMX, WEB.DE and T-Online need IMAP to be allowed in the mail settings first.",
+        "data": {
+          "host": "IMAP server",
+          "port": "Port",
+          "username": "E-mail address",
+          "password": "Password or app password",
+          "folder": "Folder"
+        },
+        "data_description": {
+          "folder": "INBOX is the inbox. With Gmail a label name works too."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to the mailbox again",
+        "description": "The sign-in for {username} was rejected.",
+        "data": {
+          "password": "Password or app password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The mail server cannot be reached.",
+      "invalid_auth": "Sign-in rejected. Gmail and iCloud need an app password.",
+      "invalid_folder": "This folder does not exist in the mailbox."
+    },
+    "abort": {
+      "reauth_successful": "Mailbox signed in again.",
+      "reconfigure_successful": "Mailbox changed.",
+      "single_instance_allowed": "Paketdienste is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "handover": "Pass tracking numbers to carrier integrations",
+          "interval": "Check the mailbox every",
+          "days": "First read goes back",
+          "delivered_days": "Show delivered parcels in the card for"
+        },
+        "data_description": {
+          "handover": "If the Hermes integration is installed, for example, it tracks recognised numbers live automatically."
+        }
+      }
+    }
+  },
+  "selector": {
+    "provider": {
+      "options": {
+        "gmail": "Gmail",
+        "gmx": "GMX",
+        "webde": "WEB.DE",
+        "tonline": "T-Online",
+        "icloud": "iCloud",
+        "ionos": "IONOS",
+        "other": "Other provider"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "parcels": {
+        "name": "On the way",
+        "unit_of_measurement": "parcels"
+      },
+      "today": {
+        "name": "Today",
+        "unit_of_measurement": "parcels"
+      },
+      "pickup": {
+        "name": "Ready for pickup",
+        "unit_of_measurement": "parcels"
+      },
+      "next_delivery": {
+        "name": "Next delivery"
+      },
+      "stops": {
+        "name": "Stops until delivery",
+        "unit_of_measurement": "stops"
+      }
+    },
+    "calendar": {
+      "deliveries": {
+        "name": "Parcels"
+      }
+    }
+  },
+  "services": {
+    "add_parcel": {
+      "name": "Add parcel",
+      "description": "Adds a tracking number by hand.",
+      "fields": {
+        "tracking_number": {
+          "name": "Tracking number",
+          "description": "Number of the parcel."
+        },
+        "carrier": {
+          "name": "Carrier",
+          "description": "Leave empty if the number is unambiguous."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Your own name for the parcel."
+        }
+      }
+    },
+    "rename_parcel": {
+      "name": "Rename parcel",
+      "description": "Gives a parcel your own name.",
+      "fields": {
+        "parcel": {
+          "name": "Parcel",
+          "description": "ID or tracking number."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New name. Empty resets it."
+        }
+      }
+    },
+    "mark_delivered": {
+      "name": "Mark as delivered",
+      "description": "Ticks off a parcel.",
+      "fields": {
+        "parcel": {
+          "name": "Parcel",
+          "description": "ID or tracking number."
+        }
+      }
+    },
+    "remove_parcel": {
+      "name": "Remove parcel",
+      "description": "Hides a parcel permanently.",
+      "fields": {
+        "parcel": {
+          "name": "Parcel",
+          "description": "ID or tracking number."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh now",
+      "description": "Checks mailbox and carriers right away."
+    }
+  }
+}

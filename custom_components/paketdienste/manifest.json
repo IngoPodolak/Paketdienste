@@ -1,0 +1,14 @@
+{
+  "domain": "paketdienste",
+  "name": "Paketdienste",
+  "codeowners": ["@IngoPodolak"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/IngoPodolak/Paketdienste",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/IngoPodolak/Paketdienste/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

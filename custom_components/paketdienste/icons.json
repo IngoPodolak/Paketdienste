@@ -1,0 +1,19 @@
+{
+  "entity": {
+    "sensor": {
+      "parcels": {"default": "mdi:package-variant-closed"},
+      "today": {"default": "mdi:truck-delivery"},
+      "pickup": {"default": "mdi:storefront"},
+      "next_delivery": {"default": "mdi:clock-outline"},
+      "stops": {"default": "mdi:map-marker-path"}
+    },
+    "calendar": {"deliveries": {"default": "mdi:package-variant-closed"}}
+  },
+  "services": {
+    "add_parcel": {"service": "mdi:package-variant-plus"},
+    "rename_parcel": {"service": "mdi:pencil"},
+    "mark_delivered": {"service": "mdi:check"},
+    "remove_parcel": {"service": "mdi:package-variant-remove"},
+    "refresh": {"service": "mdi:refresh"}
+  }
+}

@@ -1,0 +1,23 @@
+name: Prüfen
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: |
+          pip install pytest-homeassistant-custom-component
+          grep -E "^(habluetooth|bluetooth-|bleak|home-assistant-bluetooth|dbus-fast|home-assistant-frontend)" "$(python -c 'import homeassistant,os;print(os.path.dirname(homeassistant.__file__))')/package_constraints.txt" | xargs pip install
+          pytest -q
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master

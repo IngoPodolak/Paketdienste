@@ -1,0 +1,166 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Paketdienste einrichten",
+        "description": "Aus Versandmails erkennt Paketdienste deine Pakete von selbst. Ohne Postfach zeigt es nur Pakete aus installierten Dienst-Integrationen und von Hand eingetragene.",
+        "menu_options": {
+          "provider": "Mit Postfach (empfohlen)",
+          "without_mail": "Ohne Postfach"
+        }
+      },
+      "provider": {
+        "title": "Mailanbieter",
+        "data": {
+          "provider": "Anbieter"
+        }
+      },
+      "mail": {
+        "title": "Postfach",
+        "description": "Das Postfach wird nur gelesen, Mails bleiben ungelesen. Geladen werden nur Mails bekannter Paketdienste und Shops. Gmail und iCloud verlangen ein App-Passwort. Bei GMX, WEB.DE und T-Online muss IMAP erst in den Mail-Einstellungen erlaubt werden.",
+        "data": {
+          "host": "IMAP-Server",
+          "port": "Port",
+          "username": "E-Mail-Adresse",
+          "password": "Passwort oder App-Passwort",
+          "folder": "Ordner"
+        },
+        "data_description": {
+          "folder": "INBOX ist der Posteingang. Bei Gmail geht auch der Name eines Labels."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Postfach neu anmelden",
+        "description": "Die Anmeldung für {username} wurde abgelehnt.",
+        "data": {
+          "password": "Passwort oder App-Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Mailserver ist nicht erreichbar.",
+      "invalid_auth": "Anmeldung abgelehnt. Bei Gmail und iCloud ist ein App-Passwort nötig.",
+      "invalid_folder": "Diesen Ordner gibt es im Postfach nicht."
+    },
+    "abort": {
+      "reauth_successful": "Postfach wieder angemeldet.",
+      "reconfigure_successful": "Postfach geändert.",
+      "single_instance_allowed": "Paketdienste ist schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "handover": "Sendungsnummern an Dienst-Integrationen weitergeben",
+          "interval": "Postfach prüfen alle",
+          "days": "Beim ersten Lesen so weit zurück",
+          "delivered_days": "Zugestellte Pakete in der Karte zeigen"
+        },
+        "data_description": {
+          "handover": "Ist zum Beispiel die Hermes-Integration installiert, verfolgt sie erkannte Nummern automatisch live."
+        }
+      }
+    }
+  },
+  "selector": {
+    "provider": {
+      "options": {
+        "gmail": "Gmail",
+        "gmx": "GMX",
+        "webde": "WEB.DE",
+        "tonline": "T-Online",
+        "icloud": "iCloud",
+        "ionos": "IONOS",
+        "other": "Anderer Anbieter"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "parcels": {
+        "name": "Unterwegs",
+        "unit_of_measurement": "Pakete"
+      },
+      "today": {
+        "name": "Heute",
+        "unit_of_measurement": "Pakete"
+      },
+      "pickup": {
+        "name": "Abholbereit",
+        "unit_of_measurement": "Pakete"
+      },
+      "next_delivery": {
+        "name": "Nächste Lieferung"
+      },
+      "stops": {
+        "name": "Stopps bis zur Lieferung",
+        "unit_of_measurement": "Stopps"
+      }
+    },
+    "calendar": {
+      "deliveries": {
+        "name": "Pakete"
+      }
+    }
+  },
+  "services": {
+    "add_parcel": {
+      "name": "Paket eintragen",
+      "description": "Trägt eine Sendungsnummer von Hand ein.",
+      "fields": {
+        "tracking_number": {
+          "name": "Sendungsnummer",
+          "description": "Nummer des Pakets."
+        },
+        "carrier": {
+          "name": "Dienst",
+          "description": "Leer lassen, wenn die Nummer eindeutig ist."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Eigener Name für das Paket."
+        }
+      }
+    },
+    "rename_parcel": {
+      "name": "Paket umbenennen",
+      "description": "Gibt einem Paket einen eigenen Namen.",
+      "fields": {
+        "parcel": {
+          "name": "Paket",
+          "description": "Kennung oder Sendungsnummer."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Neuer Name. Leer setzt ihn zurück."
+        }
+      }
+    },
+    "mark_delivered": {
+      "name": "Als zugestellt abhaken",
+      "description": "Hakt ein Paket ab.",
+      "fields": {
+        "parcel": {
+          "name": "Paket",
+          "description": "Kennung oder Sendungsnummer."
+        }
+      }
+    },
+    "remove_parcel": {
+      "name": "Paket entfernen",
+      "description": "Blendet ein Paket dauerhaft aus.",
+      "fields": {
+        "parcel": {
+          "name": "Paket",
+          "description": "Kennung oder Sendungsnummer."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Jetzt aktualisieren",
+      "description": "Prüft Postfach und Dienste sofort."
+    }
+  }
+}
