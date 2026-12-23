@@ -30,11 +30,20 @@ async def async_setup_entry(
     )
 
 
+def _unit(hass: HomeAssistant, german: str, english: str) -> str:
+    """Übersetzte Einheiten nimmt Home Assistant immer aus dem Englischen."""
+    return german if hass.config.language.startswith("de") else english
+
+
 class ParcelsSensor(PaketEntity, SensorEntity):
     """Anzahl offener Pakete, mit allen Einzelheiten für die Karte."""
 
     _attr_state_class = SensorStateClass.MEASUREMENT
     _unrecorded_attributes = frozenset({"parcels", "mail_error", "mail_checked", "paketdienste"})
+
+    @property
+    def native_unit_of_measurement(self) -> str:
+        return _unit(self.hass, "Pakete", "parcels")
 
     @property
     def native_value(self) -> int:
@@ -61,6 +70,10 @@ class CountSensor(PaketEntity, SensorEntity):
     def __init__(self, coordinator, key, match) -> None:
         super().__init__(coordinator, key)
         self._match = match
+
+    @property
+    def native_unit_of_measurement(self) -> str:
+        return _unit(self.hass, "Pakete", "parcels")
 
     @property
     def native_value(self) -> int:
@@ -91,6 +104,10 @@ class NextSensor(PaketEntity, SensorEntity):
 
 class StopsSensor(PaketEntity, SensorEntity):
     """Verbleibende Stopps bis zur nächsten Lieferung."""
+
+    @property
+    def native_unit_of_measurement(self) -> str:
+        return _unit(self.hass, "Stopps", "stops")
 
     @property
     def native_value(self) -> int | None:

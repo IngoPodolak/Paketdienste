@@ -238,6 +238,13 @@ class ParcelBook:
             record["sender"] = record["sender"] or parcel.get("sender")
             record["contents"] = record["contents"] or parcel.get("contents")
             old = (record["live"] or {}).get("status")
+            done_at = None
+            if parcel.get("delivered") or status == DELIVERED:
+                done_at = _iso(_dt(parcel.get("delivered_at"), self.tz)) or record["delivered_at"]
+                if not done_at:
+                    # Der Dienst nennt keinen Zeitpunkt. War das Paket beim ersten Blick schon
+                    # zugestellt, ist die letzte Mail näher dran als "jetzt".
+                    done_at = record["changed"] if old is None and record["mail"] else _iso(now)
             stops = parcel.get("stops")
             record["live"] = {
                 "slug": slug,
@@ -264,12 +271,11 @@ class ParcelBook:
                 and status != UNKNOWN
                 and (not record["history"] or record["history"][-1]["status"] != status)
             ):
-                self._log(record, _iso(now), status, parcel.get("raw_status"))
+                self._log(record, done_at or _iso(now), status, parcel.get("raw_status"))
             if old != status:
                 record["changed"] = _iso(now)
-            if parcel.get("delivered") or status == DELIVERED:
-                at = _dt(parcel.get("delivered_at"), self.tz)
-                record["delivered_at"] = _iso(at) or record["delivered_at"] or _iso(now)
+            if done_at:
+                record["delivered_at"] = done_at
             seen.add(record["id"])
         for record in list(self.records.values()):
             live = record["live"]
@@ -283,7 +289,7 @@ class ParcelBook:
     def _log(record: Record, at: str, status: str | None, text: str | None) -> None:
         text = (text or "").strip()[:140]
         for step in record["history"]:
-            if step["at"] == at or (step["status"] == status and step["text"] == text):
+            if step["status"] == status and (step["at"] == at or step["text"] == text):
                 return
         record["history"] = sorted(
             [*record["history"], {"at": at, "status": status, "text": text}],

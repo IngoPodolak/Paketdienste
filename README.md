@@ -35,9 +35,19 @@ Dasselbe Paket aus mehreren Quellen wird nur einmal gezählt.
 
 Das Postfach wird nur zum Lesen geöffnet: Mails bleiben ungelesen, nichts wird verschoben oder gelöscht. Geladen werden nur Mails der oben genannten Absender. Technisch erlaubt ein Mail-Passwort aber Zugriff auf das ganze Postfach, und Home Assistant speichert es. Wer das nicht möchte, legt ein eigenes Postfach an und leitet die Versandmails per Regel dorthin weiter.
 
-- **Gmail:** Bestätigung in zwei Schritten einschalten, dann unter <https://myaccount.google.com/apppasswords> ein App-Passwort anlegen. Als Ordner geht auch ein Label.
-- **iCloud:** App-spezifisches Passwort im Apple-Konto anlegen.
-- **GMX, WEB.DE, T-Online:** IMAP in den Mail-Einstellungen erlauben.
+Der Einrichtungsdialog zeigt für jeden Anbieter eine eigene Anleitung.
+
+**Gmail** verlangt ein App-Passwort, das normale Google-Passwort funktioniert nicht:
+
+1. [2-Faktor-Authentifizierung](https://myaccount.google.com/signinoptions/two-step-verification) einschalten.
+2. Unter [App-Passwörter](https://myaccount.google.com/apppasswords) eines mit dem Namen „Paketdienste“ erstellen.
+3. Die 16 Buchstaben im Dialog einfügen. Als Ordner geht auch der Name eines Labels.
+
+Wird das Google-Passwort geändert, löscht Google die App-Passwörter. Home Assistant bittet dann um ein neues.
+
+- **iCloud:** app-spezifisches Passwort im Apple-Account anlegen.
+- **GMX, WEB.DE:** POP3/IMAP in den Mail-Einstellungen erlauben. Mit 2-Faktor-Authentifizierung ist ein anwendungsspezifisches Passwort nötig.
+- **T-Online:** eigenes Passwort für E-Mail-Programme festlegen.
 - **Outlook.com** nimmt für IMAP kein Passwort mehr an. Hier hilft nur das Weiterleiten an ein anderes Postfach.
 
 Abholcodes werden nicht übernommen, und Links aus Mails werden nie verwendet. Die Karte baut Links zur Sendungsverfolgung selbst.
@@ -45,6 +55,18 @@ Abholcodes werden nicht übernommen, und Links aus Mails werden nie verwendet. D
 ### Dienst-Integrationen
 
 Lohnend sind **Amazon** und **DHL** mit Anmeldung, dazu **Hermes** und **UPS** ohne Konto. Erkannte Nummern reicht Paketdienste automatisch weiter (abschaltbar in den Optionen) und räumt sie nach der Zustellung wieder auf. Für die Karte mit dem Fahrer in den Optionen von Amazon, DHL und GLS die Live-Verfolgung einschalten.
+
+#### DHL-Konto anmelden
+
+DHL leitet am Ende der Anmeldung auf eine Adresse um, die mit `dhllogin://` beginnt und die kein Browser öffnen kann. Genau diese Adresse braucht Home Assistant. In Chrome oder Edge am Computer:
+
+1. In der DHL-Einrichtung „Konto“ und Deutschland wählen, den Link in einem neuen Tab öffnen.
+2. **Vor dem Anmelden** `F12` drücken und oben **Console** (Konsole) wählen.
+3. Bei DHL anmelden. Die Seite bleibt danach stehen, das ist richtig so.
+4. In der Konsole steht eine Zeile mit `dhllogin://…`. Die Adresse vollständig kopieren, von `dhllogin` bis zum Ende.
+5. Zügig in Home Assistant einfügen, sie gilt nur kurz und nur einmal.
+
+Fehlt die Zeile, hilft die [ausführliche Anleitung](https://github.com/ha-parcel-integrations/ha-dhl/blob/main/docs/finding-the-redirect-url.md) über den Netzwerk-Tab (englisch).
 
 ## Karte
 

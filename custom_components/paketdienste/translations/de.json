@@ -15,9 +15,64 @@
           "provider": "Anbieter"
         }
       },
+      "reauth_confirm": {
+        "title": "Postfach neu anmelden",
+        "description": "Die Anmeldung für {username} wurde abgelehnt. Bei Gmail erstellst du ein neues App-Passwort unter [App-Passwörter]({google_app}). Google löscht alte App-Passwörter, wenn du dein Google-Passwort änderst.",
+        "data": {
+          "password": "Passwort oder App-Passwort"
+        }
+      },
+      "gmail": {
+        "title": "Gmail verbinden",
+        "description": "Gmail verlangt ein **App-Passwort**. Dein normales Google-Passwort funktioniert hier nicht.\n\n1. **2-Faktor-Authentifizierung einschalten**, falls noch nicht geschehen: [Google-Einstellung öffnen]({google_2fa}).\n2. **App-Passwort erstellen:** [App-Passwörter öffnen]({google_app}), als Namen „Paketdienste“ eintragen und auf „Erstellen“ klicken.\n3. Google zeigt einmalig 16 Buchstaben. Kopiere sie und füge sie unten ein. Leerzeichen stören nicht.\n\nMeldet Google, dass App-Passwörter nicht verfügbar sind, ist Schritt 1 noch nicht erledigt oder das Konto wird von einer Firma oder Schule verwaltet.\n\nDas Postfach wird nur gelesen, Mails bleiben ungelesen. Geladen werden nur Mails bekannter Paketdienste und Shops.",
+        "data": {
+          "username": "E-Mail-Adresse",
+          "password": "App-Passwort (16 Buchstaben)",
+          "folder": "Ordner"
+        },
+        "data_description": {
+          "folder": "INBOX ist der Posteingang. Bei Gmail geht auch der Name eines Labels."
+        }
+      },
+      "icloud": {
+        "title": "iCloud verbinden",
+        "description": "iCloud verlangt ein **app-spezifisches Passwort**. Dein normales Apple-Passwort funktioniert hier nicht.\n\n1. [Apple-Account öffnen]({apple}) und anmelden.\n2. **Anmeldung und Sicherheit → App-spezifische Passwörter** wählen und eines mit dem Namen „Paketdienste“ erstellen.\n3. Das Passwort unten einfügen.\n\nDas Postfach wird nur gelesen, Mails bleiben ungelesen. Geladen werden nur Mails bekannter Paketdienste und Shops.",
+        "data": {
+          "username": "E-Mail-Adresse",
+          "password": "Passwort oder App-Passwort",
+          "folder": "Ordner"
+        },
+        "data_description": {
+          "folder": "INBOX ist der Posteingang. Bei Gmail geht auch der Name eines Labels."
+        }
+      },
+      "gmx": {
+        "title": "GMX oder WEB.DE verbinden",
+        "description": "1. Im Browser bei GMX oder WEB.DE anmelden und **E-Mail → Einstellungen → POP3/IMAP Abruf** öffnen.\n2. Den Zugriff über **POP3 und IMAP erlauben** und speichern.\n3. Unten Adresse und Passwort eintragen.\n\nIst dort die 2-Faktor-Authentifizierung eingeschaltet, brauchst du ein **anwendungsspezifisches Passwort**. Du erstellst es in den Sicherheitseinstellungen deines Kontos.\n\nDas Postfach wird nur gelesen, Mails bleiben ungelesen. Geladen werden nur Mails bekannter Paketdienste und Shops.",
+        "data": {
+          "username": "E-Mail-Adresse",
+          "password": "Passwort oder App-Passwort",
+          "folder": "Ordner"
+        },
+        "data_description": {
+          "folder": "INBOX ist der Posteingang. Bei Gmail geht auch der Name eines Labels."
+        }
+      },
+      "tonline": {
+        "title": "T-Online verbinden",
+        "description": "T-Online verlangt ein eigenes **Passwort für E-Mail-Programme**. Das Passwort vom Telekom Login funktioniert hier nicht. Du legst es im Telekom Kundencenter unter den Login-Einstellungen fest und trägst es unten ein.\n\nDas Postfach wird nur gelesen, Mails bleiben ungelesen. Geladen werden nur Mails bekannter Paketdienste und Shops.",
+        "data": {
+          "username": "E-Mail-Adresse",
+          "password": "Passwort oder App-Passwort",
+          "folder": "Ordner"
+        },
+        "data_description": {
+          "folder": "INBOX ist der Posteingang. Bei Gmail geht auch der Name eines Labels."
+        }
+      },
       "mail": {
-        "title": "Postfach",
-        "description": "Das Postfach wird nur gelesen, Mails bleiben ungelesen. Geladen werden nur Mails bekannter Paketdienste und Shops. Gmail und iCloud verlangen ein App-Passwort. Bei GMX, WEB.DE und T-Online muss IMAP erst in den Mail-Einstellungen erlaubt werden.",
+        "title": "Postfach verbinden",
+        "description": "Trage die IMAP-Zugangsdaten deines Anbieters ein. Ist dort die 2-Faktor-Authentifizierung eingeschaltet, brauchst du meist ein App-Passwort.\n\nOutlook.com, Hotmail und Live nehmen für IMAP kein Passwort mehr an. Leite die Versandmails dort an ein anderes Postfach weiter.\n\nDas Postfach wird nur gelesen, Mails bleiben ungelesen. Geladen werden nur Mails bekannter Paketdienste und Shops.",
         "data": {
           "host": "IMAP-Server",
           "port": "Port",
@@ -27,13 +82,6 @@
         },
         "data_description": {
           "folder": "INBOX ist der Posteingang. Bei Gmail geht auch der Name eines Labels."
-        }
-      },
-      "reauth_confirm": {
-        "title": "Postfach neu anmelden",
-        "description": "Die Anmeldung für {username} wurde abgelehnt.",
-        "data": {
-          "password": "Passwort oder App-Passwort"
         }
       }
     },
@@ -82,23 +130,19 @@
   "entity": {
     "sensor": {
       "parcels": {
-        "name": "Unterwegs",
-        "unit_of_measurement": "Pakete"
+        "name": "Unterwegs"
       },
       "today": {
-        "name": "Heute",
-        "unit_of_measurement": "Pakete"
+        "name": "Heute"
       },
       "pickup": {
-        "name": "Abholbereit",
-        "unit_of_measurement": "Pakete"
+        "name": "Abholbereit"
       },
       "next_delivery": {
         "name": "Nächste Lieferung"
       },
       "stops": {
-        "name": "Stopps bis zur Lieferung",
-        "unit_of_measurement": "Stopps"
+        "name": "Stopps bis zur Lieferung"
       }
     },
     "calendar": {

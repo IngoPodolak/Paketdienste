@@ -129,3 +129,21 @@ def test_expired_pickup_disappears():
     assert len(b.records) == 1
     b.cleanup(at("2026-12-26T10:00"))
     assert not b.records
+
+
+def test_delivered_without_time_uses_last_mail():
+    b = book("gls_uebergeben")
+    now = at("2026-07-20T10:00")
+    b.sync_live([{"slug": "gls", "barcode": "50000000017", "status": "delivered"}], {"gls"}, now)
+    v = one(b, "2026-07-20T10:00")
+    assert v["delivered_at"].startswith("2026-07-06") and v["history"][-1]["status"] == "delivered"
+    b.sync_live([{"slug": "gls", "barcode": "50000000017", "status": "delivered"}], {"gls"}, at("2026-07-21T10:00"))
+    assert one(b, "2026-07-21T10:00")["delivered_at"].startswith("2026-07-06")
+
+
+def test_delivered_while_watching_uses_now():
+    b = book("gls_uebergeben")
+    p = {"slug": "gls", "barcode": "50000000017", "status": "out_for_delivery"}
+    b.sync_live([p], {"gls"}, at("2026-07-07T09:00"))
+    b.sync_live([{**p, "status": "delivered"}], {"gls"}, at("2026-07-07T11:00"))
+    assert one(b, "2026-07-07T11:00")["delivered_at"].startswith("2026-07-07T11:00")

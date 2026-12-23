@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.1.2
+
+- Schritt-für-Schritt-Anleitung je Mailanbieter direkt im Einrichtungsdialog, für Gmail mit Links zur 2-Faktor-Authentifizierung und zum App-Passwort.
+- Pakete ohne genannten Zustellzeitpunkt erscheinen nicht mehr als heute zugestellt.
+- Einheiten der Sensoren auf Deutsch.
+
 ## 0.1.1
 
 - App-Passwörter mit kopierten Sonderleerzeichen werden angenommen.

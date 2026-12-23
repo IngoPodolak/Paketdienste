@@ -15,9 +15,64 @@
           "provider": "Provider"
         }
       },
+      "reauth_confirm": {
+        "title": "Sign in to the mailbox again",
+        "description": "The sign-in for {username} was rejected. With Gmail you create a new app password at [app passwords]({google_app}). Google deletes old app passwords when you change your Google password.",
+        "data": {
+          "password": "Password or app password"
+        }
+      },
+      "gmail": {
+        "title": "Connect Gmail",
+        "description": "Gmail needs an **app password**. Your normal Google password does not work here.\n\n1. **Turn on 2-Step Verification** if you have not yet: [open the Google setting]({google_2fa}).\n2. **Create an app password:** [open app passwords]({google_app}), enter “Paketdienste” as the name and click “Create”.\n3. Google shows 16 letters once. Copy them and paste them below. Spaces do no harm.\n\nIf Google says that app passwords are not available, step 1 is not done yet or the account is managed by a company or school.\n\nThe mailbox is only read and mails stay unread. Only mails from known carriers and shops are loaded.",
+        "data": {
+          "username": "E-mail address",
+          "password": "App password (16 letters)",
+          "folder": "Folder"
+        },
+        "data_description": {
+          "folder": "INBOX is the inbox. With Gmail a label name works too."
+        }
+      },
+      "icloud": {
+        "title": "Connect iCloud",
+        "description": "iCloud needs an **app-specific password**. Your normal Apple password does not work here.\n\n1. [Open your Apple Account]({apple}) and sign in.\n2. Choose **Sign-In and Security → App-Specific Passwords** and create one named “Paketdienste”.\n3. Paste the password below.\n\nThe mailbox is only read and mails stay unread. Only mails from known carriers and shops are loaded.",
+        "data": {
+          "username": "E-mail address",
+          "password": "Password or app password",
+          "folder": "Folder"
+        },
+        "data_description": {
+          "folder": "INBOX is the inbox. With Gmail a label name works too."
+        }
+      },
+      "gmx": {
+        "title": "Connect GMX or WEB.DE",
+        "description": "1. Sign in to GMX or WEB.DE in your browser and open **E-Mail → Settings → POP3/IMAP**.\n2. Allow access via **POP3 and IMAP** and save.\n3. Enter address and password below.\n\nIf two-factor authentication is on there, you need an **application-specific password** from your account's security settings.\n\nThe mailbox is only read and mails stay unread. Only mails from known carriers and shops are loaded.",
+        "data": {
+          "username": "E-mail address",
+          "password": "Password or app password",
+          "folder": "Folder"
+        },
+        "data_description": {
+          "folder": "INBOX is the inbox. With Gmail a label name works too."
+        }
+      },
+      "tonline": {
+        "title": "Connect T-Online",
+        "description": "T-Online needs its own **password for e-mail programs**. The Telekom login password does not work here. You set it in the Telekom customer centre under the login settings and enter it below.\n\nThe mailbox is only read and mails stay unread. Only mails from known carriers and shops are loaded.",
+        "data": {
+          "username": "E-mail address",
+          "password": "Password or app password",
+          "folder": "Folder"
+        },
+        "data_description": {
+          "folder": "INBOX is the inbox. With Gmail a label name works too."
+        }
+      },
       "mail": {
-        "title": "Mailbox",
-        "description": "The mailbox is only read and mails stay unread. Only mails from known carriers and shops are loaded. Gmail and iCloud need an app password. GMX, WEB.DE and T-Online need IMAP to be allowed in the mail settings first.",
+        "title": "Connect mailbox",
+        "description": "Enter the IMAP details of your provider. If two-factor authentication is on there, you usually need an app password.\n\nOutlook.com, Hotmail and Live no longer accept a password for IMAP. Forward the shipping mails from there to another mailbox.\n\nThe mailbox is only read and mails stay unread. Only mails from known carriers and shops are loaded.",
         "data": {
           "host": "IMAP server",
           "port": "Port",
@@ -27,13 +82,6 @@
         },
         "data_description": {
           "folder": "INBOX is the inbox. With Gmail a label name works too."
-        }
-      },
-      "reauth_confirm": {
-        "title": "Sign in to the mailbox again",
-        "description": "The sign-in for {username} was rejected.",
-        "data": {
-          "password": "Password or app password"
         }
       }
     },
@@ -82,23 +130,19 @@
   "entity": {
     "sensor": {
       "parcels": {
-        "name": "On the way",
-        "unit_of_measurement": "parcels"
+        "name": "On the way"
       },
       "today": {
-        "name": "Today",
-        "unit_of_measurement": "parcels"
+        "name": "Today"
       },
       "pickup": {
-        "name": "Ready for pickup",
-        "unit_of_measurement": "parcels"
+        "name": "Ready for pickup"
       },
       "next_delivery": {
         "name": "Next delivery"
       },
       "stops": {
-        "name": "Stops until delivery",
-        "unit_of_measurement": "stops"
+        "name": "Stops until delivery"
       }
     },
     "calendar": {

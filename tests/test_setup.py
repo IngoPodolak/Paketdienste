@@ -133,6 +133,7 @@ async def test_flow(hass):
     r = await flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     r = await flow.async_configure(r["flow_id"], {"next_step_id": "provider"})
     r = await flow.async_configure(r["flow_id"], {"provider": "gmail"})
+    assert r["step_id"] == "gmail" and "apppasswords" in r["description_placeholders"]["google_app"]
     data = {CONF_USERNAME: "a@example.com", CONF_PASSWORD: "abcd\u00a0efgh ijkl\u00a0mnop", "folder": "Pakete"}
     r = await flow.async_configure(r["flow_id"], {**data, CONF_PASSWORD: "mein Passwort 1"})
     assert r["errors"] == {"base": "app_password"}
@@ -177,3 +178,30 @@ def test_imap_text():
     assert encode_folder("Versand Päckchen") == '"Versand P&AOQ-ckchen"'
     text = _criteria(datetime(2026, 12, 1).date(), 5)
     assert text.startswith("UID 5:* SINCE 01-Dec-2026 OR FROM") and text.count("OR ") == text.count("FROM ") - 1
+
+
+@pytest.mark.parametrize(("provider", "step"), [("webde", "gmx"), ("icloud", "icloud"), ("tonline", "tonline"), ("ionos", "mail"), ("other", "mail")])
+async def test_provider_steps(hass, provider, step):
+    flow = hass.config_entries.flow
+    r = await flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    r = await flow.async_configure(r["flow_id"], {"next_step_id": "provider"})
+    r = await flow.async_configure(r["flow_id"], {"provider": provider})
+    assert r["step_id"] == step
+    assert (CONF_HOST in r["data_schema"].schema) is (provider == "other")
+    data = {CONF_USERNAME: "a@example.com", CONF_PASSWORD: "geheim"}
+    if provider == "other":
+        data |= {CONF_HOST: "imap.example.com", CONF_PORT: 993}
+    with patch(CHECK, return_value=([], "1", 0)), patch(FETCH, return_value=([], "1", 0)):
+        r = await flow.async_configure(r["flow_id"], data)
+        await hass.async_block_till_done()
+    assert r["type"] == "create_entry"
+
+
+async def test_reconfigure_adds_mail(hass):
+    entry = await start(hass, data=False)
+    r = await entry.start_reconfigure_flow(hass)
+    r = await hass.config_entries.flow.async_configure(r["flow_id"], {"provider": "gmail"})
+    with patch(CHECK, return_value=([], "1", 0)), patch(FETCH, return_value=([], "1", 0)):
+        r = await hass.config_entries.flow.async_configure(r["flow_id"], {CONF_USERNAME: "a@example.com", CONF_PASSWORD: "abcdefghijklmnop"})
+        await hass.async_block_till_done()
+    assert r["reason"] == "reconfigure_successful" and entry.data[CONF_MAIL][CONF_USERNAME] == "a@example.com"

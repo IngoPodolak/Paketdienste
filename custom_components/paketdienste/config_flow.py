@@ -49,6 +49,14 @@ from .mailbox import (
 
 PASSWORD = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="off"))
 
+# Anbieter mit eigener Anleitung im Dialog
+STEPS = {"gmail": "gmail", "icloud": "icloud", "gmx": "gmx", "webde": "gmx", "tonline": "tonline"}
+LINKS = {
+    "google_2fa": "https://myaccount.google.com/signinoptions/two-step-verification",
+    "google_app": "https://myaccount.google.com/apppasswords",
+    "apple": "https://account.apple.com",
+}
+
 
 def _number(low: int, high: int, unit: str) -> NumberSelector:
     return NumberSelector(
@@ -93,7 +101,7 @@ class PaketConfigFlow(ConfigFlow, domain=DOMAIN):
         """Mailanbieter wählen."""
         if user_input is not None:
             self._provider = user_input[CONF_PROVIDER]
-            return await self.async_step_mail()
+            return await getattr(self, f"async_step_{STEPS.get(self._provider, 'mail')}")()
         return self.async_show_form(
             step_id="provider",
             data_schema=vol.Schema({
@@ -103,8 +111,28 @@ class PaketConfigFlow(ConfigFlow, domain=DOMAIN):
             }),
         )
 
+    async def async_step_gmail(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Gmail mit Anleitung zum App-Passwort."""
+        return await self._mailbox("gmail", user_input)
+
+    async def async_step_icloud(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """iCloud mit Anleitung zum App-Passwort."""
+        return await self._mailbox("icloud", user_input)
+
+    async def async_step_gmx(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """GMX und WEB.DE mit Anleitung zur IMAP-Freigabe."""
+        return await self._mailbox("gmx", user_input)
+
+    async def async_step_tonline(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """T-Online mit Anleitung zum E-Mail-Passwort."""
+        return await self._mailbox("tonline", user_input)
+
     async def async_step_mail(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Zugangsdaten."""
+        """Alle anderen Anbieter."""
+        return await self._mailbox("mail", user_input)
+
+    async def _mailbox(self, step_id: str, user_input: dict[str, Any] | None) -> ConfigFlowResult:
+        """Zugangsdaten abfragen und prüfen."""
         errors: dict[str, str] = {}
         host, port = PROVIDERS[self._provider]
         if user_input is not None:
@@ -137,7 +165,8 @@ class PaketConfigFlow(ConfigFlow, domain=DOMAIN):
         fields[vol.Optional(CONF_FOLDER, default="INBOX")] = TextSelector()
         shown = {k: v for k, v in (user_input or {}).items() if k != CONF_PASSWORD}
         return self.async_show_form(
-            step_id="mail",
+            step_id=step_id,
+            description_placeholders=LINKS,
             data_schema=self.add_suggested_values_to_schema(vol.Schema(fields), shown),
             errors=errors,
         )
@@ -164,7 +193,7 @@ class PaketConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="reauth_confirm",
             data_schema=vol.Schema({vol.Required(CONF_PASSWORD): PASSWORD}),
-            description_placeholders={"username": entry.data[CONF_MAIL][CONF_USERNAME]},
+            description_placeholders={**LINKS, "username": entry.data[CONF_MAIL][CONF_USERNAME]},
             errors=errors,
         )
 
