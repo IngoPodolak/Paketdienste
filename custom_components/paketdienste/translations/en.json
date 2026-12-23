@@ -39,8 +39,10 @@
     },
     "error": {
       "cannot_connect": "The mail server cannot be reached.",
-      "invalid_auth": "Sign-in rejected. Gmail and iCloud need an app password.",
-      "invalid_folder": "This folder does not exist in the mailbox."
+      "invalid_auth": "Address or password is wrong. With Gmail and iCloud the app password must belong to exactly this address.",
+      "invalid_folder": "This folder does not exist in the mailbox.",
+      "app_password": "This needs an app password, not your normal password. For Gmail it has exactly 16 letters and you create it at myaccount.google.com/apppasswords.",
+      "imap_disabled": "IMAP is switched off at your provider. Please allow it in the mail settings."
     },
     "abort": {
       "reauth_successful": "Mailbox signed in again.",

@@ -133,14 +133,16 @@ async def test_flow(hass):
     r = await flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     r = await flow.async_configure(r["flow_id"], {"next_step_id": "provider"})
     r = await flow.async_configure(r["flow_id"], {"provider": "gmail"})
-    data = {CONF_USERNAME: "a@example.com", CONF_PASSWORD: "abcd efgh", "folder": "Pakete"}
+    data = {CONF_USERNAME: "a@example.com", CONF_PASSWORD: "abcd\u00a0efgh ijkl\u00a0mnop", "folder": "Pakete"}
+    r = await flow.async_configure(r["flow_id"], {**data, CONF_PASSWORD: "mein Passwort 1"})
+    assert r["errors"] == {"base": "app_password"}
     with patch(CHECK, side_effect=MailAuthError("nein")):
         r = await flow.async_configure(r["flow_id"], data)
     assert r["errors"] == {"base": "invalid_auth"}
     with patch(CHECK, return_value=([], "1", 0)), patch(FETCH, return_value=([], "1", 0)):
         r = await flow.async_configure(r["flow_id"], data)
         await hass.async_block_till_done()
-    assert r["data"][CONF_MAIL][CONF_PASSWORD] == "abcdefgh"
+    assert r["data"][CONF_MAIL][CONF_PASSWORD] == "abcdefghijklmnop"
     entry = r["result"]
     o = await hass.config_entries.options.async_init(entry.entry_id)
     with patch(FETCH, return_value=([], "1", 0)):

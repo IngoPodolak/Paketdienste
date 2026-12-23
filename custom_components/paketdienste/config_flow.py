@@ -37,7 +37,15 @@ from .const import (
     PROVIDERS,
 )
 from .coordinator import mail_config
-from .mailbox import MailAuthError, MailError, MailFolderError, fetch
+from .mailbox import (
+    MailAppPasswordError,
+    MailAuthError,
+    MailDisabledError,
+    MailError,
+    MailFolderError,
+    clean_password,
+    fetch,
+)
 
 PASSWORD = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="off"))
 
@@ -61,6 +69,10 @@ class PaketConfigFlow(ConfigFlow, domain=DOMAIN):
             await self.hass.async_add_executor_job(
                 fetch, mail_config(data), get_default_context(), date.today(), None, 0, True
             )
+        except MailAppPasswordError:
+            return "app_password"
+        except MailDisabledError:
+            return "imap_disabled"
         except MailAuthError:
             return "invalid_auth"
         except MailFolderError:
@@ -103,11 +115,13 @@ class PaketConfigFlow(ConfigFlow, domain=DOMAIN):
                 CONF_PASSWORD: user_input[CONF_PASSWORD],
                 CONF_FOLDER: user_input.get(CONF_FOLDER, "").strip() or "INBOX",
             }
-            if self._provider in ("gmail", "icloud"):
-                # App-Passwörter werden dort in Blöcken mit Leerzeichen angezeigt.
-                data[CONF_PASSWORD] = data[CONF_PASSWORD].replace(" ", "")
-            if error := await self._check(data):
+            data[CONF_PASSWORD] = clean_password(data[CONF_HOST], data[CONF_PASSWORD])
+            if self._provider == "gmail" and len(data[CONF_PASSWORD]) != 16:
+                errors["base"] = "app_password"
+            if not errors and (error := await self._check(data)):
                 errors["base"] = error
+            if errors:
+                pass
             elif self.source == "reconfigure":
                 return self.async_update_reload_and_abort(
                     self._get_reconfigure_entry(), data={CONF_MAIL: data}
@@ -141,9 +155,8 @@ class PaketConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         entry = self._get_reauth_entry()
         if user_input is not None:
-            data = {**entry.data[CONF_MAIL], CONF_PASSWORD: user_input[CONF_PASSWORD].strip()}
-            if data[CONF_HOST] in (PROVIDERS["gmail"][0], PROVIDERS["icloud"][0]):
-                data[CONF_PASSWORD] = data[CONF_PASSWORD].replace(" ", "")
+            data = dict(entry.data[CONF_MAIL])
+            data[CONF_PASSWORD] = clean_password(data[CONF_HOST], user_input[CONF_PASSWORD])
             if error := await self._check(data):
                 errors["base"] = error
             else:

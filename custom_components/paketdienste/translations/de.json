@@ -39,8 +39,10 @@
     },
     "error": {
       "cannot_connect": "Der Mailserver ist nicht erreichbar.",
-      "invalid_auth": "Anmeldung abgelehnt. Bei Gmail und iCloud ist ein App-Passwort nötig.",
-      "invalid_folder": "Diesen Ordner gibt es im Postfach nicht."
+      "invalid_auth": "Adresse oder Passwort stimmen nicht. Bei Gmail und iCloud muss das App-Passwort zu genau dieser Adresse gehören.",
+      "invalid_folder": "Diesen Ordner gibt es im Postfach nicht.",
+      "app_password": "Hier ist ein App-Passwort nötig, nicht dein normales Passwort. Bei Gmail hat es genau 16 Buchstaben und du erstellst es unter myaccount.google.com/apppasswords.",
+      "imap_disabled": "IMAP ist beim Anbieter ausgeschaltet. Bitte in den Mail-Einstellungen erlauben."
     },
     "abort": {
       "reauth_successful": "Postfach wieder angemeldet.",

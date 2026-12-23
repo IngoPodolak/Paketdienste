@@ -8,7 +8,9 @@ import threading
 
 import pytest
 
-from custom_components.paketdienste.mailbox import MailAuthError, MailConfig, MailFolderError, fetch
+from custom_components.paketdienste.mailbox import (
+    MailAppPasswordError, MailAuthError, MailConfig, MailDisabledError, MailFolderError, _auth_error, clean_password, fetch,
+)
 
 from .conftest import mail
 from .test_mails import CASES
@@ -96,3 +98,11 @@ def test_errors(server):
         fetch(MailConfig("127.0.0.1", port, "a", "falsch"), server.client, date(2026, 12, 1), check_only=True)
     with pytest.raises(MailFolderError):
         fetch(MailConfig("127.0.0.1", port, "a", "richtig", "Pakete"), server.client, date(2026, 12, 1), check_only=True)
+
+
+def test_reasons():
+    assert isinstance(_auth_error(Exception("[ALERT] Application-specific password required: https://support.google.com/")), MailAppPasswordError)
+    assert isinstance(_auth_error(Exception("[ALERT] Your account is not enabled for IMAP use.")), MailDisabledError)
+    assert type(_auth_error(Exception("[AUTHENTICATIONFAILED] Invalid credentials (Failure)"))) is MailAuthError
+    assert clean_password("imap.gmail.com", " abcd\u00a0efgh\u200b ijkl mnop\n") == "abcdefghijklmnop"
+    assert clean_password("imap.gmx.net", "mit leer ") == "mit leer"

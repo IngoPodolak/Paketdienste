@@ -26,6 +26,14 @@ class MailAuthError(MailError):
     """Anmeldung abgelehnt."""
 
 
+class MailAppPasswordError(MailAuthError):
+    """Der Anbieter verlangt ein App-Passwort."""
+
+
+class MailDisabledError(MailAuthError):
+    """IMAP ist beim Anbieter ausgeschaltet."""
+
+
 class MailFolderError(MailError):
     """Ordner gibt es nicht."""
 
@@ -39,6 +47,25 @@ class MailConfig:
     username: str
     password: str
     folder: str = "INBOX"
+
+
+def clean_password(host: str, password: str) -> str:
+    """App-Passwörter werden in Blöcken angezeigt; beim Kopieren kommen auch
+    geschützte und unsichtbare Leerzeichen mit."""
+    password = re.sub(r"[\u200b-\u200f\u2060\ufeff]", "", password)
+    if host in ("imap.gmail.com", "imap.mail.me.com"):
+        return re.sub(r"\s+", "", password)
+    return password.strip()
+
+
+def _auth_error(err: Exception) -> MailAuthError:
+    """Den Grund aus der Antwort des Servers lesen, ohne Zugangsdaten zu nennen."""
+    text = str(err).lower()
+    if "application-specific password" in text or "app-specific" in text or "web browser" in text:
+        return MailAppPasswordError("Der Anbieter verlangt ein App-Passwort")
+    if "not enabled for imap" in text or "imap access is disabled" in text or "imap is disabled" in text:
+        return MailDisabledError("IMAP ist beim Anbieter ausgeschaltet")
+    return MailAuthError("Anmeldung abgelehnt")
 
 
 def encode_folder(name: str) -> str:
@@ -93,7 +120,7 @@ def fetch(
         except imaplib.IMAP4.abort as err:
             raise MailError("Verbindung bei der Anmeldung abgebrochen") from err
         except imaplib.IMAP4.error as err:
-            raise MailAuthError("Anmeldung abgelehnt") from err
+            raise _auth_error(err) from err
         # readonly=True öffnet mit EXAMINE: Mails bleiben ungelesen.
         status, _ = client.select(encode_folder(config.folder), readonly=True)
         if status != "OK":
