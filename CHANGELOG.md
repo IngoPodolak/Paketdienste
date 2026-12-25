@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.1.3
+
+- Kompakte Kachel in denselben Maßen wie Bubble Card (50 px hoch, Symbol 38 px, gleiche Schriftgrößen)
+- Hintergrund, Rundung und Unschärfe der Kachel kommen aus dem Design des Dashboards
+
 ## 0.1.2
 
 - Schritt-für-Schritt-Anleitung je Mailanbieter direkt im Einrichtungsdialog, für Gmail mit Links zur 2-Faktor-Authentifizierung und zum App-Passwort.
