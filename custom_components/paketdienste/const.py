@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "paketdienste"
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 CARD_FILE = "paketdienste-card.js"
 STATIC_URL = "/paketdienste_static"
 LOGO_URL = "/api/paketdienste/logo"
