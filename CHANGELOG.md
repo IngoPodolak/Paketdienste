@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.7
+
+- Designs sehen in allen Karten gleich aus und lassen sich zentral umschalten, in den Rondo-Einstellungen oder mit dem Stil-Umschalter. Die Karte funktioniert weiterhin allein (`design:`)
+
 ## 0.1.6
 
 - Design „OLED“: flach und rahmenlos, nur Eingeschaltetes bekommt eine Fläche
