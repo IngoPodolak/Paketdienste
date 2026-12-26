@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.1.6
+
+- Design „OLED“: flach und rahmenlos, nur Eingeschaltetes bekommt eine Fläche
+- Pakete ohne Ende des Zeitfensters zeigen nur noch das Datum statt „Invalid Date“
+
 ## 0.1.5
 
 - Design „Standard“: Die Kachel hat jetzt dieselbe Fläche wie Bubble Card
