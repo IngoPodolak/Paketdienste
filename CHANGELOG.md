@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.9
+
+- Logos ohne Rahmen: Der Ring um die Logos in der Kachel und der farbige Saum am Rand sind weg
+
 ## 0.1.8
 
 - Liquid Glass ist jetzt klares Glas mit hellem Rand und Lichtbrechung, wie auf dem iPhone. Die Verzerrung am Rand zeigen nur Browser auf Chrome-Basis
