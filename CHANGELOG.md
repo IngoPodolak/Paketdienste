@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.10
+
+- Das Design „Frosted Glass“ braucht viel weniger Leistung und sieht gleich aus: Alle Kacheln teilen sich ein unscharfes Hintergrundbild, statt es laufend einzeln zu berechnen
+
 ## 0.1.9
 
 - Logos ohne Rahmen: Der Ring um die Logos in der Kachel und der farbige Saum am Rand sind weg
